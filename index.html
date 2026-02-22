@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: #f8c8dc;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Falling Balloons */
+.balloon {
+    position: fixed;
+    top: -60px;
+    font-size: 28px;
+    animation: fall 7s linear infinite;
+}
+
+/* Falling Paper */
+.paper {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 10px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-10vh) rotate(0deg); }
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Sections */
+.section {
+    position: absolute;
+    width: 100%;
+    top: 35%;
+    transform: translateY(-50%);
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    background: white;
+    width: 85%;
+    max-width: 420px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Photo slider */
+.photo {
+    width: 250px;
+    border-radius: 15px;
+    display: none;
+    margin-top: 20px;
+}
+
+.wrap {
+    font-size: 22px;
+    color: #e91e63;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 -->
+<div class="section" id="section1">
+    <h1>🎉 Happy Birthday To My Favourite Person 💖</h1>
+</div>
+
+<!-- SECTION 2 LETTER -->
+<div class="section hidden" id="section2">
+    <div class="card">
+        <h2>For You 💌</h2>
+        <p>
+        Happy birthday hahaha person to my hehehehe!
+        May allah bring you happiness in this new year of your life.
+        Hope your all backlog gets cleared this time.
+        I want you be my side forever and always.
+
+    
+        
+       
+        
+          
+          
+          
+
+          
+        
+        </p>
+    </div>
+</div>
+
+<!-- SECTION 3 PHOTOS -->
+<div class="section hidden" id="section3">
+    <div class="card">
+        <h2>Our Memories 📸</h2>
+        <img src="photo1.jpeg" class="photo">
+        <img src="photo2.jpeg" class="photo">
+        <img src="photo3.jpeg" class="photo">
+        <img src="photo4.jpeg" class="photo">
+        <img src="photo5.jpeg" class="photo">
+    </div>
+</div>
+
+<!-- SECTION 4 WRAP -->
+<div class="section hidden" id="section4">
+    <div class="card">
+        <div class="wrap">
+            Forever my favourite human 💕  
+            You know how much I love you
+            Happy Birthday once again 🎂✨
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* Background Balloons */
+function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+    balloon.innerHTML = "🎈";
+    balloon.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 7000);
+}
+setInterval(createBalloon, 1200);
+
+/* Background Paper */
+function createPaper() {
+    const paper = document.createElement("div");
+    paper.classList.add("paper");
+    paper.style.left = Math.random() * 100 + "vw";
+    paper.style.background = ["red","yellow","blue","green","purple","orange"][Math.floor(Math.random()*6)];
+    document.body.appendChild(paper);
+    setTimeout(() => paper.remove(), 5000);
+}
+setInterval(createPaper, 200);
+
+/* Automatic Slide Flow */
+
+setTimeout(() => {
+    document.getElementById("section1").classList.add("hidden");
+    document.getElementById("section2").classList.remove("hidden");
+}, 3000);
+
+setTimeout(() => {
+    document.getElementById("section2").classList.add("hidden");
+    document.getElementById("section3").classList.remove("hidden");
+    startPhotoSlider();
+}, 8000);
+
+function startPhotoSlider() {
+    const photos = document.querySelectorAll(".photo");
+    let index = 0;
+
+    function showNextPhoto() {
+        if (index > 0) photos[index-1].style.display = "none";
+        if (index < photos.length) {
+            photos[index].style.display = "block";
+            index++;
+            setTimeout(showNextPhoto, 2000);
+        } else {
+            document.getElementById("section3").classList.add("hidden");
+            document.getElementById("section4").classList.remove("hidden");
+        }
+    }
+
+    showNextPhoto();
+}
+
+</script>
+
+</body>
+</html>
